@@ -15,6 +15,7 @@
 * Added `cookiecutter-agents`
 * Added `ctfconsole`
 * Added `docker-elastic`
+* Added `Event-Forwarding`
 * Added `finch`
 * Added `foxdie`
 * Added `go-programs`
