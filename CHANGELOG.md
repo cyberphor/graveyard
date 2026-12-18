@@ -32,6 +32,7 @@
 * Added `recipe-maker`
 * Added `rust-programs`
 * Added `scarab`
+* Added `scripts`
 * Added `security-demos`
 * Added `Suds`
 * Added `threat-hunting-notebooks`
