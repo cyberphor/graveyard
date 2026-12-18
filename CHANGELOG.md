@@ -42,4 +42,4 @@
 * Added `velocistack`
 * Added `warlock`
 
-[0.1.0]: https://github.com/cyberphor/graveyard/releases/tag/0.1.0
+[0.1.0]: https://github.com/cyberphor/graveyard/releases/tag/0.1.0 
