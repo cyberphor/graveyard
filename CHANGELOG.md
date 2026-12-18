@@ -24,6 +24,7 @@
 * Added `java-programs`
 * Added `loco`
 * Added `Machine-Shop`
+* Added `Mud`
 * Added `milton`
 * Added `mlops-cookbook`
 * Added `PSDockerElastic`
