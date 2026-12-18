@@ -30,10 +30,12 @@
 * Added `python-programs`
 * Added `rikki`
 * Added `recipe-maker`
+* Added `redshed`
 * Added `rust-programs`
 * Added `scarab`
 * Added `scripts`
 * Added `security-demos`
+* Added `so2misp`
 * Added `Suds`
 * Added `threat-hunting-notebooks`
 * Added `velocistack`
