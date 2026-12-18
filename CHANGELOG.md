@@ -33,6 +33,7 @@
 * Added `rust-programs`
 * Added `scarab`
 * Added `security-demos`
+* Added `Suds`
 * Added `threat-hunting-notebooks`
 * Added `velocistack`
 * Added `warlock`
