@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Write and download a recipe.">
+  <title>Recipe Maker</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, sans-serif;
+      color: #263a30;
+      background: #edf3ed;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    main {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: clamp(1.25rem, 5vw, 3rem) 1rem;
+    }
+    header { margin-bottom: 1.5rem; }
+    h1 {
+      font: 700 clamp(2.5rem, 8vw, 4rem)/1.05 Georgia, serif;
+      letter-spacing: -.045em;
+      margin: 0;
+    }
+    header p { margin: .65rem 0 0; }
+    form {
+      display: grid;
+      gap: 1.25rem;
+      background: #fff;
+      padding: clamp(1rem, 4vw, 2rem);
+      border: 1px solid #ccd9ce;
+      border-radius: 1rem;
+    }
+    label { display: block; font-weight: 700; }
+    .hint {
+      display: block;
+      margin: .25rem 0 0;
+      color: #495e52;
+      font-size: .9rem;
+    }
+    input, textarea, select {
+      display: block;
+      width: 100%;
+      margin-top: .45rem;
+      padding: .7rem .85rem;
+      border: 1px solid #8b9e91;
+      border-radius: .5rem;
+      background: #fbfdfa;
+      color: inherit;
+      font: inherit;
+    }
+    #servings { max-width: 9rem; }
+    fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+    legend { padding: 0; font-weight: 700; }
+    #ingredients { display: grid; gap: .75rem; margin: .75rem 0; }
+    .ingredient-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 2fr);
+      gap: .75rem;
+    }
+    @media (max-width: 32rem) {
+      .ingredient-row { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+      .ingredient-row label:last-child { grid-column: 1 / -1; }
+    }
+    select {
+      appearance: none;
+      padding-right: 2rem;
+      background: #fbfdfa no-repeat right .75rem center / .75rem
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23263a30' stroke-width='2'/%3E%3C/svg%3E");
+    }
+    textarea { resize: vertical; }
+    :focus-visible { outline: 3px solid #216b46; outline-offset: 3px; }
+    button {
+      justify-self: start;
+      padding: .75rem 1.1rem;
+      border: 0;
+      border-radius: .5rem;
+      background: #20523a;
+      color: #fff;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #163c2a; }
+    #add-ingredient { background: #edf3ed; color: #20523a; }
+    #add-ingredient:hover { background: #dce9de; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Recipe Maker</h1>
+      <p>Write a recipe and download a copy to keep.</p>
+    </header>
+    <form id="recipe" autocomplete="off">
+      <div>
+        <label for="recipe-name">Recipe Name</label>
+        <input id="recipe-name" required placeholder="Orange French Toast">
+      </div>
+      <div>
+        <label for="servings">Servings <span class="hint">Optional</span></label>
+        <input id="servings" type="number" min="1" placeholder="10">
+      </div>
+      <fieldset>
+        <legend>Ingredients</legend>
+        <div id="ingredients"></div>
+        <button id="add-ingredient" type="button">Add Ingredient</button>
+      </fieldset>
+      <div>
+        <label for="directions">Directions</label>
+        <p class="hint" id="directions-hint">Write one step per line.</p>
+        <textarea id="directions" rows="4" required aria-describedby="directions-hint"></textarea>
+      </div>
+      <button type="submit">Download Recipe</button>
+    </form>
+  </main>
+  <template id="ingredient-template">
+    <div class="ingredient-row">
+      <label>Measurement
+        <input class="measurement" type="text" placeholder="½">
+      </label>
+      <label>Unit
+        <select class="unit">
+          <option value="">No unit</option>
+          <optgroup label="Imperial (US kitchen)">
+            <option value="tsp">Teaspoons (tsp)</option>
+            <option value="tbsp">Tablespoons (tbsp)</option>
+            <option value="cup">Cups</option>
+            <option value="fl oz">Fluid ounces (fl oz)</option>
+            <option value="pt">Pints (pt)</option>
+            <option value="qt">Quarts (qt)</option>
+            <option value="gal">Gallons (gal)</option>
+            <option value="oz">Ounces (oz)</option>
+            <option value="lb">Pounds (lb)</option>
+          </optgroup>
+          <optgroup label="Metric">
+            <option value="mL">Milliliters (mL)</option>
+            <option value="L">Liters (L)</option>
+            <option value="mg">Milligrams (mg)</option>
+            <option value="g">Grams (g)</option>
+            <option value="kg">Kilograms (kg)</option>
+          </optgroup>
+        </select>
+      </label>
+      <label>Ingredient
+        <input class="ingredient-name" type="text" placeholder="Cranberries">
+      </label>
+    </div>
+  </template>
+  <script>
+    const form = document.querySelector('#recipe')
+    const recipeName = document.querySelector('#recipe-name')
+    const servings = document.querySelector('#servings')
+    const ingredients = document.querySelector('#ingredients')
+    const ingredientTemplate = document.querySelector('#ingredient-template')
+    const directions = document.querySelector('#directions')
+
+    function addIngredient() {
+      const row = ingredientTemplate.content.cloneNode(true)
+      const name = row.querySelector('.ingredient-name')
+      ingredients.append(row)
+      return name
+    }
+
+    addIngredient()
+    document.querySelector('#add-ingredient').addEventListener('click', () => addIngredient().focus())
+    ingredients.addEventListener('input', () => {
+      for (const field of ingredients.querySelectorAll('input')) {
+        field.setCustomValidity('')
+      }
+    })
+
+    function recipeLines(value) {
+      return value.split('\n').map(line => line.trim()).filter(Boolean)
+    }
+
+    for (const field of [recipeName, directions]) {
+      field.addEventListener('input', () => field.setCustomValidity(''))
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault()
+      for (const field of [recipeName, directions]) {
+        if (!field.value.trim()) {
+          field.setCustomValidity('Enter text in this field.')
+          field.reportValidity()
+          return
+        }
+      }
+
+      const rows = ingredients.querySelectorAll('.ingredient-row')
+      const ingredientLines = []
+      for (const row of rows) {
+        const name = row.querySelector('.ingredient-name')
+        const measurementField = row.querySelector('.measurement')
+        const measurement = measurementField.value.trim()
+        const unit = row.querySelector('.unit').value
+        const ingredient = name.value.trim()
+        if ((measurement || unit) && !ingredient) {
+          name.setCustomValidity('Enter an ingredient for this measurement.')
+          name.reportValidity()
+          return
+        }
+        if (unit && !measurement) {
+          measurementField.setCustomValidity('Enter a measurement for this unit.')
+          measurementField.reportValidity()
+          return
+        }
+        if (ingredient) {
+          const displayUnit = unit === 'cup' && Number(measurement) > 1 ? 'cups' : unit
+          ingredientLines.push([measurement, displayUnit, ingredient].filter(Boolean).join(' '))
+        }
+      }
+      if (!ingredientLines.length) {
+        const name = rows[0].querySelector('.ingredient-name')
+        name.setCustomValidity('Enter at least one ingredient.')
+        name.reportValidity()
+        return
+      }
+
+      const title = recipeName.value.trim()
+      const recipe = [
+        `# ${title}`,
+        ...(servings.value ? ['', `Serves ${servings.value}`] : []),
+        '', '## Ingredients', '',
+        ...ingredientLines.map(line => `* ${line}`),
+        '', '## Directions', '',
+        ...recipeLines(directions.value).map((line, index) => `${index + 1}. ${line}`),
+        ''
+      ].join('\n')
+
+      const filename = title.toLowerCase().match(/[\p{L}\p{N}]+/gu)?.join('-').slice(0, 60)
+      const file = new Blob([recipe], { type: 'text/markdown;charset=utf-8' })
+      const url = URL.createObjectURL(file)
+      const download = document.createElement('a')
+      download.href = url
+      download.download = `${filename || 'recipe'}.md`
+      document.body.append(download)
+      download.click()
+      download.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 1000)
+    })
+  </script>
+</body>
+</html>
