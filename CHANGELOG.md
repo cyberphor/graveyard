@@ -23,6 +23,7 @@
 * Added `Machine-Shop`
 * Added `milton`
 * Added `mlops-cookbook`
+* Added `PSDockerElastic`
 * Added `python-demos`
 * Added `python-programs`
 * Added `rikki`
