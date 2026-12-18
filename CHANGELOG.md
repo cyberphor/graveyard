@@ -14,6 +14,7 @@
 * Added `CatMagicCare`
 * Added `cookiecutter-agents`
 * Added `ctfconsole`
+* Added `docker-elastic`
 * Added `finch`
 * Added `foxdie`
 * Added `go-programs`
@@ -25,6 +26,7 @@
 * Added `python-demos`
 * Added `python-programs`
 * Added `rikki`
+* Added `recipe-maker`
 * Added `rust-programs`
 * Added `scarab`
 * Added `security-demos`
