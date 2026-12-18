@@ -20,6 +20,7 @@
 * Added `finch`
 * Added `foxdie`
 * Added `go-programs`
+* Added `isc2elpaso`
 * Added `java-programs`
 * Added `loco`
 * Added `Machine-Shop`
