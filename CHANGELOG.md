@@ -14,6 +14,7 @@
 * Added `CatMagicCare`
 * Added `cookiecutter-agents`
 * Added `ctfconsole`
+* Added `cysaplus`
 * Added `docker-elastic`
 * Added `Event-Forwarding`
 * Added `finch`
